@@ -1,11 +1,3 @@
-"""
-Nettoyage des données Banque Mondiale — Emploi agricole (% emploi total)
-Source : API_SL_AGR_EMPL_ZS_DS2 (World Bank / ILO modeled estimate)
-
-Transforme le fichier Excel brut (format "wide", 1 colonne par année)
-en un CSV propre au format "long" (1 ligne = 1 pays + 1 année + 1 valeur),
-filtré sur Madagascar et quelques pays/régions de comparaison.
-"""
 
 import pandas as pd
 
