@@ -1,0 +1,37 @@
+name: Vérification du projet
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  run-analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Installer les dépendances
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Nettoyer les données
+        run: python scripts/clean_data.py
+
+      - name: Lancer l'analyse
+        run: python scripts/analyze.py
+
+      - name: Enregistrer les résultats
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultats-agri-employment
+          path: |
+            data/processed/agri_employment_clean.csv
+            outputs/*.png
