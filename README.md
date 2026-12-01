@@ -1,45 +1,43 @@
-# Évolution de l'emploi agricole à Madagascar (1991-2025)
+# Emploi agricole à Madagascar (1991-2025)
 
-## Description
-
-Ce projet analyse l'évolution du taux d'emploi agricole à Madagascar entre 1991 et 2025,
-et le compare à celui de pays voisins (Kenya, Tanzanie, Mozambique) ainsi qu'aux moyennes
-régionale (Afrique subsaharienne) et mondiale.
-
-L'objectif est d'illustrer, à partir de données officielles, la trajectoire de transition
-structurelle de l'économie malgache par rapport à ses pairs.
+Ce projet suit l'évolution de la part des personnes qui travaillent dans l'agriculture à Madagascar. Il compare Madagascar à trois pays voisins : le Kenya, la Tanzanie et le Mozambique.
 
 ## Données
 
-Source : [Banque Mondiale — World Development Indicators](https://data.worldbank.org/indicator/SL.AGR.EMPL.ZS)
-Indicateur : `SL.AGR.EMPL.ZS` — Emploi dans l'agriculture (% de l'emploi total), estimation modélisée OIT.
+Les données viennent de la Banque mondiale, dans la base *World Development Indicators*.
 
-Le fichier brut se trouve dans `data/raw/`, la version nettoyée dans `data/processed/`.
+- Indicateur : [SL.AGR.EMPL.ZS](https://data.worldbank.org/indicator/SL.AGR.EMPL.ZS)
+- Mesure : emploi dans l'agriculture, en pourcentage de l'emploi total.
+- Source de l'estimation : Organisation internationale du Travail (OIT).
 
-## Méthodologie
+Le fichier d'origine est placé dans `data/raw/`. Le script de nettoyage crée le fichier utilisé pour l'analyse dans `data/processed/`.
 
-1. **Nettoyage** (`scripts/clean_data.py`) : transformation du fichier Excel de la Banque Mondiale
-   (format large, une colonne par année) en un tableau long, filtré sur les pays/régions étudiés.
-2. **Analyse** (`scripts/analyze.py`) : calcul de la variation sur la période, comparaison entre pays,
-   moyenne par décennie pour Madagascar.
-3. **Visualisation** : deux graphiques générés avec Matplotlib.
+## Traitement
 
-## Résultats
+Le projet utilise deux scripts :
 
-![Évolution comparative](outputs/evolution_emploi_agricole.png)
+1. `scripts/clean_data.py` garde les quatre pays retenus, transforme les données en format long et enregistre un fichier CSV.
+2. `scripts/analyze.py` trace l'évolution de l'indicateur et calcule la moyenne par décennie pour Madagascar.
 
-- Madagascar est passé de **78,5 % en 1991** à **69,2 % en 2025** (-9,2 points en 34 ans).
-- En 2025, Madagascar reste au-dessus de la moyenne subsaharienne (49,3 %) et très au-dessus
-  de la moyenne mondiale (25,8 %) : l'économie reste fortement dépendante de l'agriculture.
-- Le Mozambique est le seul pays du groupe encore plus agricole que Madagascar en 2025.
+Les graphiques sont enregistrés dans `outputs/`.
 
-![Par décennie](outputs/madagascar_par_decennie.png)
+## Graphiques
 
-## Outils utilisés
+![Évolution de l'emploi agricole](outputs/evolution_emploi_agricole.png)
 
-Python, Pandas, Matplotlib
+![Moyenne par décennie à Madagascar](outputs/madagascar_par_decennie.png)
 
-## Comment reproduire
+Les valeurs affichées dans les graphiques et dans le résumé du script sont calculées à partir du fichier de données traité. Elles ne sont pas saisies manuellement dans le README.
+
+## Outils
+
+- Python
+- Pandas
+- Matplotlib
+
+## Lancer le projet
+
+Depuis le dossier du projet :
 
 ```bash
 pip install -r requirements.txt
@@ -49,5 +47,7 @@ python scripts/analyze.py
 
 ## Auteur
 
-Jules Adrien MAMAHY — Master Économie-Gestion, Université de Fianarantsoa
+Jules Adrien MAMAHY  
+Licence en Économie-Gestion, parcours Économie — Université de Fianarantsoa.
+
 [LinkedIn](https://linkedin.com/in/julesadrien.mamahy)
